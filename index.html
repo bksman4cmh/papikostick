@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>PAPIKOSTICK TEST | SMAN 4 Cimahi</title>
+    <!-- Mencegah zoom paksa di HP agar form tidak bergeser berantakan -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <style>
+        /* Mengatur dasar halaman */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Mencegah scroll ganda di luar iframe */
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 50%, #E0C3FC 100%);;
+        }
+
+        /* Wrapper menggunakan Flexbox agar pengisian layar presisi */
+        .wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Iframe dibuat fleksibel mengisi 100% ruang yang tersedia */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            box-sizing: border-box;
+            background: transparent; /* Biar background gradient bawaan body terlihat */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <iframe id="myIframe" src="" allowtransparency="true"></iframe>
+    </div>
+
+    <script>
+        const queryString = window.location.search;
+        // Pastikan URL Apps Script Anda sudah benar
+        const baseUrl = "https://script.google.com/macros/s/AKfycbwDs_jPY6uRyVQfT9-zGK7BVS7j3tVlpaRzQWI3GHBmYSNUerMcrfpvOts_JGHWR0vMIA/exec";
+        
+        document.getElementById('myIframe').src = baseUrl + queryString;
+    </script>
+</body>
+</html>
